@@ -1,0 +1,3 @@
+
+export function SectionTitle({label,title}:{label:string;title:string}){ return <div className="mb-8"><p className="text-xs tracking-[0.2em] uppercase text-[#8B2332]">{label}</p><h2 className="font-serif text-3xl md:text-4xl mt-2 leading-snug">{title}</h2></div>; }
+export function StatusBadge({status,locale}:{status:string;locale:string}){ const map:Record<string,[string,string]>={implemented:["実装済み","Implemented"],prototype:["研究プロトタイプ","Prototype"],concept:["構想","Concept"],future:["将来構想","Future vision"]}; const v=map[status]||[status,status]; return <span className="inline-block border border-[#8B2332] text-[#8B2332] text-xs px-2 py-0.5 rounded-[2px]">{locale==="ja"?v[0]:v[1]}</span>; }

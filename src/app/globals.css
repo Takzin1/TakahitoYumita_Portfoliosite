@@ -1,0 +1,8 @@
+
+@import "tailwindcss";
+@theme { --color-ink:#171717; --color-paper:#FAFAF7; --color-muted:#737373; --color-accent:#8B2332; --color-line:#E5E5E5; --font-sans:"Noto Sans JP","Inter",sans-serif; --font-serif:"Noto Serif JP","Playfair Display",serif; }
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} }
+body{background:#FAFAF7;color:#171717;font-family:var(--font-noto-sans), "Noto Sans JP", "Inter", sans-serif; line-height:1.8; word-break:auto-phrase; overflow-wrap:break-word;}
+.font-serif{font-family:var(--font-noto-serif), "Noto Serif JP", "Playfair Display", serif;}
+:focus-visible{outline:2px solid #8B2332; outline-offset:2px}

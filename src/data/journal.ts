@@ -1,0 +1,7 @@
+
+export interface JournalEntry{ date:string; slug:string; titleJa:string; titleEn:string; bodyJa:string; bodyEn:string; tags:string[]; }
+export const journal: JournalEntry[] = [
+ {date:"2026-12-05",slug:"shinshu-venture-contest",titleJa:"信州ベンチャーコンテスト2026 — フィールドノート",titleEn:"Shinshu Venture Contest 2026 — Field note",bodyJa:"長野県立大学でのポスターセッションで見守りくんを発表し、ポスターセッション賞を受賞しました。法令改訂箇所のみをピンポイントで書き換える設計について、大学教員や自治体担当者から具体的な反応を得ました。",bodyEn:"Presented Mimamori in the poster session at Nagano Prefectural University and received the Poster Session Award. The pinpoint-only revision design drew concrete responses from faculty and municipal staff.",tags:["Mimamori","Fieldwork"]},
+ {date:"2026-12-03",slug:"sslp-demo-day",titleJa:"SSLP DEMO DAY — 仙台",titleEn:"SSLP Demo Day — Sendai",bodyJa:"Sendai Startup Studio Launch Program の DEMO DAY で見守りくんを発表しました。講評では、現行の法規制に適応させるMVPへの育て方と、問いの精度を上げることが宿題として示されました。",bodyEn:"Presented Mimamori at the Sendai Startup Studio Launch Program Demo Day. Feedback pointed to growing the MVP to adapt to current regulation and to sharpening the precision of the question.",tags:["Mimamori","SSLP"]},
+ {date:"2026-12-01",slug:"sendai-hearing",titleJa:"仙台ヒアリング — 介護・福祉現場の記録管理",titleEn:"Sendai hearing — Record management in care settings",bodyJa:"仙台でのヒアリングを通じて、介護・福祉現場では法務対応のための記録管理がMVPの中核になり得るという見立てを得ました。有償条件や利用頻度は引き続き検証中です。",bodyEn:"Hearings in Sendai suggested that record management for legal compliance could be the core of the MVP. Pricing conditions and frequency of use remain under validation.",tags:["Mimamori","Hearing"]},
+];
