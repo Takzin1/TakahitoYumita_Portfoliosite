@@ -9,7 +9,7 @@ no Vercel required.
 Published URL: **https://takzin1.github.io/TakahitoYumita_Portfoliosite/**
 
 Deployment is automated by `.github/workflows/deploy-pages.yml`:
-on every push to `main` it runs `npm ci`, builds with
+on every push to `main` it runs `npm ci`, obtains the site URL and base path from `actions/configure-pages`, then builds. For the current project URL, those values are:
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/TakahitoYumita_Portfoliosite
@@ -78,7 +78,12 @@ npm run build
 
 ## Custom domain (later)
 
-If a custom domain is attached (GitHub Pages → Settings → Pages → Custom
-domain, or the alternatives above), rebuild with `NEXT_PUBLIC_BASE_PATH`
-empty and `NEXT_PUBLIC_SITE_URL=https://your-domain` so canonical URLs and
-asset paths switch to the root domain.
+Target custom domain: `takahito.is-a.dev` (not yet registered or activated).
+
+1. The repository owner completes the is-a.dev registration personally, following the [official GitHub Pages guide](https://docs.is-a.dev/guides/github-pages/) and registration rules.
+2. Follow GitHub's [domain verification instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and configure the DNS records through the domain provider.
+3. Set the custom domain in the portfolio repository's Settings → Pages. No CNAME file is required when deploying using GitHub Actions.
+4. Run Deploy to GitHub Pages again. `actions/configure-pages` supplies the actual configured base URL and base path; for the custom domain, the base path is empty and the base URL is the custom origin.
+5. Verify HTTPS, Japanese and English pages, images, assets, canonical URLs, sitemap, robots and feed, then enable Enforce HTTPS when available.
+
+Keep the existing project URL active until registration is approved. If the migration fails, remove the custom domain in Settings → Pages and redeploy; the workflow reads the original project URL and path again.
