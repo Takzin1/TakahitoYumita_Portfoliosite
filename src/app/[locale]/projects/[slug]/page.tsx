@@ -1,13 +1,99 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { isLocale, type Locale } from "@/lib/i18n";
+import { pageMeta, breadcrumbJsonLd } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import { SectionTitle, StatusBadge } from "@/components/Section";
+import Reveal from "@/components/Reveal";
+import { projects, getProject } from "@/data/projects";
+import ProjectMotif from "@/components/ProjectMotif";
 
-import type { Metadata } from "next"; import { isLocale, type Locale } from "@/lib/i18n"; import { pageMeta } from "@/lib/seo"; import { notFound } from "next/navigation"; import { SectionTitle, StatusBadge } from "@/components/Section"; import { projects, getProject } from "@/data/projects";
-export function generateStaticParams(){ return projects.map(p=>({slug:p.slug})); }
-export async function generateMetadata({params}:{params:Promise<{locale:string;slug:string}>}):Promise<Metadata>{ const {locale,slug}=await params; const l=isLocale(locale)?locale:"ja"; const p=getProject(slug); if(!p) return {}; return pageMeta(l,`/projects/${slug}`, l==="ja"?p.nameJa:p.nameEn, l==="ja"?p.summaryJa:p.summaryEn); }
-export default async function Page({params}:{params:Promise<{locale:string;slug:string}>}){ const {locale,slug}=await params; if(!isLocale(locale)) notFound(); const l=locale as Locale; const ja=l==="ja"; const p=getProject(slug); if(!p) notFound();
- return <div className="py-14"><p className="text-[#8B2332] font-serif text-xl">{p.num}</p><SectionTitle label={p.categories.join(" / ")} title={ja?p.nameJa:p.nameEn}/>
- <p className="text-sm border-l-2 border-[#8B2332] pl-4">{ja?"ステータス":"Status"}: {ja?p.statusJa:p.statusEn}</p>
- <p className="max-w-3xl text-lg mt-6">{ja?p.summaryJa:p.summaryEn}</p>
- {p.noteJa && <p className="max-w-3xl mt-6 bg-white border border-[#E5E5E5] p-5">{ja?p.noteJa:p.noteEn}</p>}
- <h2 className="font-serif text-2xl mt-12 mb-4">{ja?"機能・構想（実装状況を区別）":"Features — implemented vs. concept"}</h2>
- <ul className="divide-y divide-[#E5E5E5]">{p.features.map((f,i)=><li key={i} className="py-4 flex justify-between gap-4"><span>{ja?f.labelJa:f.labelEn}</span><StatusBadge status={f.status} locale={l}/></li>)}</ul>
- {p.achievementsJa.length>0 && <><h2 className="font-serif text-2xl mt-12 mb-4">{ja?"主な実績":"Selected record"}</h2><ul className="list-disc pl-6 space-y-2">{p.achievementsJa.map(a=><li key={a}>{a}</li>)}</ul></>}
- </div>; }
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const l = isLocale(locale) ? locale : "ja";
+  const p = getProject(slug);
+  if (!p) return {};
+  return pageMeta(l, `/projects/${slug}`, l === "ja" ? p.nameJa : p.nameEn, l === "ja" ? p.summaryJa : p.summaryEn);
+}
+
+export default async function Page({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const l = locale as Locale;
+  const ja = l === "ja";
+  const p = getProject(slug);
+  if (!p) notFound();
+  const crumbs = breadcrumbJsonLd(l, [
+    [ja ? "トップ" : "Home", ""],
+    [ja ? "プロジェクト" : "Projects", "/projects"],
+    [ja ? p.nameJa : p.nameEn, `/projects/${p.slug}`],
+  ]);
+  return (
+    <div className="py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <div className="flex items-start justify-between gap-6">
+        <p className="font-mono text-2xl text-[#ff354d]">{p.num}</p>
+        <ProjectMotif slug={p.slug} className="hidden w-[132px] opacity-80 sm:block" />
+      </div>
+      <div className="mt-3">
+        <SectionTitle label={p.categories.join(" / ")} title={ja ? p.nameJa : p.nameEn} />
+      </div>
+      <Reveal>
+        <p className="border-l-2 border-[#c8102e] pl-4 text-sm text-[#b4b4b4]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#858585]">{ja ? "ステータス" : "Status"} — </span>
+          <span className="text-[#f5f5f5]">{ja ? p.statusJa : p.statusEn}</span>
+        </p>
+        <p className="mt-7 max-w-3xl text-lg leading-loose text-[#f5f5f5]">{ja ? p.summaryJa : p.summaryEn}</p>
+        {p.noteJa && (
+          <p className="mt-7 max-w-3xl border border-[#292929] bg-[#141414] p-5 text-[#b4b4b4]">{ja ? p.noteJa : p.noteEn}</p>
+        )}
+      </Reveal>
+
+      <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">
+        {ja ? "技術的アプローチ — 機能・構想（実装状況を区別）" : "Technical approach — features, implemented vs. concept"}
+      </h2>
+      <ul className="divide-y divide-[#292929]">
+        {p.features.map((f, i) => (
+          <Reveal as="li" key={i} delay={Math.min(i, 4) * 60} className="flex flex-wrap items-center justify-between gap-3 py-4">
+            <span className="text-[#f5f5f5]">{ja ? f.labelJa : f.labelEn}</span>
+            <StatusBadge status={f.status} locale={l} />
+          </Reveal>
+        ))}
+      </ul>
+
+      <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">{ja ? "関連する研究" : "Related research"}</h2>
+      <p className="max-w-3xl text-[#b4b4b4]">
+        {ja
+          ? "本プロジェクトは、地域課題の発見から社会実装、学術研究・理論化へつなぐ研究サイクルの中で位置づけられます。詳細は研究ページをご覧ください。"
+          : "This project sits within the research cycle — from discovering regional challenges, through social implementation, to academic theorisation. See the Research page."}
+      </p>
+      <Link href={`/${l}/research`} className="mt-4 inline-block font-mono text-sm uppercase tracking-[0.1em] text-[#ff354d] underline-offset-4 transition-colors duration-[180ms] hover:text-[#f5f5f5] hover:underline">
+        {ja ? "研究ページへ" : "To research"} →
+      </Link>
+
+      <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">{ja ? "デモ / GitHub / 公式リンク" : "Demo / GitHub / Official links"}</h2>
+      <p className="max-w-3xl text-[#b4b4b4]">
+        {ja
+          ? "確認済みの公式リンクはありません。未確認のURLは掲載しません。"
+          : "No verified official links are available. Unverified URLs are not listed."}
+      </p>
+
+      {p.achievementsJa.length > 0 && (
+        <>
+          <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">{ja ? "主な実績" : "Selected record"}</h2>
+          <ul className="space-y-2">
+            {p.achievementsJa.map((a) => (
+              <li key={a} className="flex gap-3 text-[#f5f5f5]">
+                <span aria-hidden="true" className="mt-[13px] block h-[6px] w-[6px] shrink-0 bg-[#c8102e]" />
+                {a}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}

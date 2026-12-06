@@ -19,31 +19,31 @@ export default function RootPage() {
       <body
         style={{
           fontFamily: "sans-serif",
-          background: "#FAFAF7",
-          color: "#171717",
+          background: "#080808",
+          color: "#F5F5F5",
           margin: 0,
           padding: "4rem 1.25rem",
         }}
       >
         <main style={{ maxWidth: "42rem", margin: "0 auto" }}>
-          <p style={{ color: "#8B2332", letterSpacing: "0.08em", fontSize: "0.875rem" }}>
+          <p style={{ color: "#FF354D", letterSpacing: "0.08em", fontSize: "0.875rem" }}>
             PROJECT AUTONOMIA
           </p>
           <h1 style={{ fontWeight: 600 }}>Takahito Yumita — 弓田隆仁</h1>
           <p>
             日本語ページへ移動します。自動で切り替わらない場合は{" "}
-            <a href={target} style={{ color: "#8B2332", textDecoration: "underline" }}>
+            <a href={target} style={{ color: "#FF354D", textDecoration: "underline" }}>
               日本語版トップページ
             </a>{" "}
             を開いてください。
           </p>
           <p lang="en">
             Redirecting to the Japanese top page. If you are not redirected, open the{" "}
-            <a href={target} style={{ color: "#8B2332", textDecoration: "underline" }}>
+            <a href={target} style={{ color: "#FF354D", textDecoration: "underline" }}>
               Japanese top page
             </a>
             , or visit the{" "}
-            <a href={withBasePath("/en")} style={{ color: "#8B2332", textDecoration: "underline" }}>
+            <a href={withBasePath("/en")} style={{ color: "#FF354D", textDecoration: "underline" }}>
               English version
             </a>
             .

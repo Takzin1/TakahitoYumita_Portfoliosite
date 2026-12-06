@@ -33,3 +33,26 @@ export function personJsonLd() {
 export function profilePageJsonLd(locale: string) {
   return { "@context": "https://schema.org", "@type": "ProfilePage", inLanguage: locale, mainEntity: { "@type": "Person", name: "Takahito Yumita", alternateName: "弓田隆仁" } };
 }
+export function websiteJsonLd(locale: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: `${siteUrl}/${locale}`,
+    inLanguage: locale,
+    author: { "@type": "Person", name: "Takahito Yumita", alternateName: "弓田隆仁" },
+  };
+}
+/** BreadcrumbList for a page, from [name, path] pairs (path relative to locale root, "" = home). */
+export function breadcrumbJsonLd(locale: Locale, items: [string, string][]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: `${siteUrl}/${locale}${path}`,
+    })),
+  };
+}

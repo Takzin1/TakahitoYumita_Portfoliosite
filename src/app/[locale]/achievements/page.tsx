@@ -1,7 +1,30 @@
+import type { Metadata } from "next";
+import { isLocale, type Locale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import { SectionTitle } from "@/components/Section";
+import Timeline from "@/components/Timeline";
 
-import type { Metadata } from "next"; import { isLocale, type Locale } from "@/lib/i18n"; import { pageMeta } from "@/lib/seo"; import { notFound } from "next/navigation"; import { SectionTitle } from "@/components/Section"; import { achievements, categoryLabelJa, categoryLabelEn } from "@/data/achievements";
-export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{ const {locale}=await params; const l=isLocale(locale)?locale:"ja"; return pageMeta(l,"/achievements", l==="ja"?"受賞・採択・活動実績":"Achievements", "Achievements timeline"); }
-export default async function Page({params}:{params:Promise<{locale:string}>}){ const {locale}=await params; if(!isLocale(locale)) notFound(); const l=locale as Locale; const ja=l==="ja";
- return <div className="py-14"><SectionTitle label="Achievements" title={ja?"受賞・採択・活動実績":"Achievements"}/><p className="max-w-3xl mb-8 text-sm text-[#737373]">{ja?"受賞・採択・ファイナリスト・修了・参加・選考通過を区別して記載しています。応募のみの大会は含めていません。":"Awards, selections, finalist placements, completions, participation and screening results are listed distinctly. Contests only applied to are excluded."}</p>
- {[2026,2025].map(y=><section key={y} className="mb-12"><h2 className="font-serif text-3xl mb-4">{y}</h2><ul className="divide-y divide-[#E5E5E5]">{achievements.filter(a=>a.year===y).map((a,i)=><li key={i} className="py-4 flex flex-wrap justify-between gap-3"><span>{ja?a.titleJa:a.titleEn}</span><span className="border border-[#8B2332] text-[#8B2332] text-xs px-2 py-1 rounded-[2px]">{ja?categoryLabelJa[a.category]:categoryLabelEn[a.category]}</span></li>)}</ul></section>)}
- </div>; }
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const l = isLocale(locale) ? locale : "ja";
+  return pageMeta(l, "/achievements", l === "ja" ? "受賞・採択・活動実績" : "Achievements", "Achievements timeline");
+}
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const l = locale as Locale;
+  const ja = l === "ja";
+  return (
+    <div className="py-14">
+      <SectionTitle label="Achievements" title={ja ? "受賞・採択・活動実績" : "Achievements"} />
+      <p className="mb-12 max-w-3xl text-sm text-[#b4b4b4]">
+        {ja
+          ? "受賞・採択・ファイナリスト・修了・参加・選考通過を区別して記載しています。応募のみの大会は含めていません。公式URLは実在を確認できたものだけを掲載します（現在、確認済みのURLはありません）。"
+          : "Awards, selections, finalist placements, completions, participation and screening results are listed distinctly. Contests only applied to are excluded. Official URLs are shown only where verified (none are verified at this time)."}
+      </p>
+      <Timeline locale={l} />
+    </div>
+  );
+}

@@ -8,8 +8,8 @@ export default async function Page({params}:{params:Promise<{locale:string}>}){ 
  <h2 className="font-serif text-2xl">{ja?"学歴":"Education"}</h2>
  <ul className="space-y-3"><li>2018-04 — 2023-03：{ja?"東北学院大学 文学部英文学科 卒業":"Tohoku Gakuin University, Faculty of Letters, Department of English — BA"}</li><li>2024-04 — {ja?"現在：福島大学大学院 地域デザイン科学研究科 経済経営専攻 経営学コース 修士課程在籍":"Present: Fukushima University, Graduate School of Regional Design Science — Master's in progress"}</li></ul>
  <p>GPA: 3.53 ／ {ja?"授業料全額免除：3期連続":"Full tuition exemption: three consecutive terms"}</p>
- <p className="border-l-2 border-[#8B2332] pl-4">{ja?"将来的には慶應義塾大学SFCの博士課程への進学を希望しています。（合格・在籍を示すものではありません）":"He hopes to pursue a doctoral program at Keio University SFC in the future. (An aspiration — not an acceptance or enrolment.)"}</p>
+ <p className="border-l-2 border-[#ff354d] pl-4">{ja?"将来的には慶應義塾大学SFCの博士課程への進学を希望しています。（合格・在籍を示すものではありません）":"He hopes to pursue a doctoral program at Keio University SFC in the future. (An aspiration — not an acceptance or enrolment.)"}</p>
  <VisitPhoto locale={l} className="max-w-sm" />
  <h2 className="font-serif text-2xl">{ja?"研究関心":"Research Interests"}</h2>
- <ul className="grid md:grid-cols-2 gap-2">{["Entrepreneurship","Innovation Management","Generative AI and Decision-Making","Management Accounting","Regulatory Technology","Regional Development","Field Experimentation","Social Implementation","Human-Centered Design","Climate Finance","Digital Public Infrastructure"].map(x=><li key={x} className="border-b border-[#E5E5E5] py-2">{x}</li>)}</ul>
+ <ul className="grid md:grid-cols-2 gap-2">{["Entrepreneurship","Innovation Management","Generative AI and Decision-Making","Management Accounting","Regulatory Technology","Regional Development","Field Experimentation","Social Implementation","Human-Centered Design","Climate Finance","Digital Public Infrastructure"].map(x=><li key={x} className="border-b border-[#292929] py-2">{x}</li>)}</ul>
 </div></div>; }

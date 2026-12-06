@@ -1,8 +1,458 @@
-
 @import "tailwindcss";
-@theme { --color-ink:#171717; --color-paper:#FAFAF7; --color-muted:#737373; --color-accent:#8B2332; --color-line:#E5E5E5; --font-sans:"Noto Sans JP","Inter",sans-serif; --font-serif:"Noto Serif JP","Playfair Display",serif; }
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} }
-body{background:#FAFAF7;color:#171717;font-family:var(--font-noto-sans), "Noto Sans JP", "Inter", sans-serif; line-height:1.8; word-break:auto-phrase; overflow-wrap:break-word;}
-.font-serif{font-family:var(--font-noto-serif), "Noto Serif JP", "Playfair Display", serif;}
-:focus-visible{outline:2px solid #8B2332; outline-offset:2px}
+
+/* ============================================================
+   PROJECT AUTONOMIA — PROJECT CRIMSON design tokens
+   See docs/crimson/DESIGN_SYSTEM.md and docs/crimson/MOTION_SYSTEM.md
+   ============================================================ */
+@theme {
+  --color-void: #080808;
+  --color-coal: #101010;
+  --color-surface: #141414;
+  --color-elevated: #1c1c1c;
+  --color-line: #292929;
+  --color-crimson: #c8102e;
+  --color-highlight: #ff354d;
+  --color-deep: #780b20;
+  --color-text: #f5f5f5;
+  --color-secondary: #b4b4b4;
+  --color-muted: #858585;
+  --font-sans: "Noto Sans JP", "Inter", sans-serif;
+  --font-serif: "Noto Serif JP", "Playfair Display", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --motion-micro: 120ms;
+  --motion-fast: 180ms;
+  --motion-standard: 320ms;
+  --motion-slow: 600ms;
+  --motion-cinematic: 900ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+body {
+  background: #080808;
+  color: #f5f5f5;
+  font-family: var(--font-noto-sans), "Noto Sans JP", "Inter", sans-serif;
+  line-height: 1.8;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+.font-serif {
+  font-family: var(--font-noto-serif), "Noto Serif JP", "Playfair Display", serif;
+}
+.font-mono {
+  font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+::selection {
+  background: #c8102e;
+  color: #f5f5f5;
+}
+:focus-visible {
+  outline: 2px solid #ff354d;
+  outline-offset: 3px;
+}
+
+/* ---------- Native View Transitions (progressive enhancement) ----------
+   Only applies in browsers supporting cross-document view transitions.
+   Back/forward, direct URLs and anchors are unaffected. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-fade-out var(--motion-standard) var(--ease-in-out) both;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in var(--motion-standard) var(--ease-in-out) both,
+    vt-line var(--motion-standard) var(--ease-in-out) both;
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+}
+@keyframes vt-line {
+  from { clip-path: inset(0 100% calc(100% - 2px) 0); }
+  to { clip-path: inset(0 0 calc(100% - 2px) 0); }
+}
+
+/* ---------- Scroll reveal (IntersectionObserver via <Reveal>) ----------
+   Content is hidden ONLY when <html> carries the .js class (added by an
+   inline script before first paint). Without JS everything stays visible. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+/* Image mask reveal — clip lives on the inner wrapper (see Reveal.tsx) */
+.js .reveal-mask-inner {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--motion-cinematic) var(--ease-in-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal-mask.is-visible .reveal-mask-inner {
+  clip-path: inset(0 0 0 0);
+}
+/* Line drawing */
+.js .reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-cinematic) var(--ease-in-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal-line.is-visible {
+  transform: scaleX(1);
+}
+
+/* ---------- Timeline (achievements) ---------- */
+.js .reveal-grow {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 1400ms var(--ease-in-out);
+}
+.js .reveal-grow.is-visible {
+  transform: scaleY(1);
+}
+.timeline-node {
+  box-shadow: 0 0 0 4px #080808;
+}
+
+/* ---------- Hero intro (home, first visit per session only) ---------- */
+.hero-anim .hero-wordmark {
+  animation: hero-fade var(--motion-slow) var(--ease-out) both;
+}
+.hero-anim .hero-rule {
+  transform-origin: left center;
+  animation: hero-draw var(--motion-slow) var(--ease-out) 120ms both;
+}
+.hero-anim .hero-mask-line {
+  display: block;
+  overflow: hidden;
+}
+.hero-anim .hero-mask-line > span {
+  display: block;
+  transform: translateY(110%);
+  animation: hero-rise var(--motion-slow) var(--ease-out) both;
+}
+.hero-anim .hero-delay-1 > span { animation-delay: 240ms; }
+.hero-anim .hero-delay-2 > span { animation-delay: 390ms; }
+.hero-anim .hero-fade-late {
+  opacity: 0;
+  animation: hero-fade var(--motion-standard) var(--ease-out) 620ms both;
+}
+.hero-anim .hero-fade-last {
+  opacity: 0;
+  animation: hero-fade var(--motion-standard) var(--ease-out) 850ms both;
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes hero-rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+/* Pre-opening hold: while the opening curtain is up, the hero sits in the
+   intro's initial states (no animation yet). OpeningCurtain's handoff
+   swaps .hero-pre for .hero-anim, so the reveal starts seamlessly. */
+.hero-pre .hero-wordmark { opacity: 0; }
+.hero-pre .hero-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.hero-pre .hero-mask-line {
+  display: block;
+  overflow: hidden;
+}
+.hero-pre .hero-mask-line > span {
+  display: block;
+  transform: translateY(110%);
+}
+.hero-pre .hero-fade-late,
+.hero-pre .hero-fade-last { opacity: 0; }
+
+/* ---------- Opening curtain （幕開け, home, first visit per session) ----------
+   Rendered only by the JS-mounted OpeningCurtain component — with no JS
+   (or on revisits / reduced motion) it never exists and the hero is
+   untouched. Fixed overlay: no layout shift. Panels animate transform
+   only; the seam draws with scaleY and dissolves on parting. */
+.opening-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+}
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    repeating-linear-gradient(to right, rgba(245, 245, 245, 0.022) 0 1px, transparent 1px 72px),
+    #0a0a0a;
+  transition: transform var(--motion-cinematic) var(--ease-in-out);
+  will-change: transform;
+}
+.curtain-panel-left {
+  left: 0;
+  box-shadow: inset -32px 0 32px -32px rgba(0, 0, 0, 0.9);
+}
+.curtain-panel-right {
+  right: 0;
+  box-shadow: inset 32px 0 32px -32px rgba(0, 0, 0, 0.9);
+}
+.curtain-panel-left.is-parting { transform: translateX(-101%); }
+.curtain-panel-right.is-parting { transform: translateX(101%); }
+.curtain-panel.is-frozen { transition: none; }
+.curtain-panel-left.is-frozen { transform: translateX(-58%); }
+.curtain-panel-right.is-frozen { transform: translateX(58%); }
+/* Crimson seam where the two panels meet */
+.curtain-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: #c8102e;
+  transform-origin: center center;
+  animation: seam-draw var(--motion-cinematic) var(--ease-in-out) both;
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+.curtain-seam.is-parting { opacity: 0; }
+.curtain-seam.is-frozen {
+  animation: none;
+  opacity: 0.45;
+}
+@keyframes seam-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+/* Title card */
+.curtain-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  transition: opacity var(--motion-fast) var(--ease-out);
+}
+.curtain-card.is-parting { opacity: 0; }
+.curtain-wordmark {
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #b4b4b4;
+  animation: hero-fade var(--motion-standard) var(--ease-out) 60ms both;
+}
+.curtain-title {
+  margin-top: 22px;
+  font-size: clamp(2rem, 6.5vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f5f5f5;
+  animation: hero-fade var(--motion-slow) var(--ease-out) 180ms both;
+}
+.curtain-line {
+  display: block;
+  width: 96px;
+  height: 2px;
+  margin-top: 26px;
+  background: #c8102e;
+  transform-origin: center center;
+  animation: hero-draw var(--motion-slow) var(--ease-out) 340ms both;
+}
+.curtain-brand {
+  margin-top: 24px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #858585;
+  animation: hero-fade var(--motion-standard) var(--ease-out) 500ms both;
+}
+.curtain-name {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #858585;
+  animation: hero-fade var(--motion-standard) var(--ease-out) 560ms both;
+}
+/* Skip affordance — the only "press start"-like element, kept quiet */
+.curtain-skip {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 8px 10px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b4b4b4;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--ease-out);
+  animation: hero-fade var(--motion-standard) var(--ease-out) 500ms both;
+}
+.curtain-skip:hover { color: #ff354d; }
+/* Scroll indicator pulse */
+.scroll-dot {
+  animation: scroll-dot 2.2s var(--ease-in-out) infinite;
+}
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ---------- Mobile full-screen menu ---------- */
+.mobile-menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition:
+    clip-path var(--motion-slow) var(--ease-in-out),
+    visibility 0s linear var(--motion-slow);
+}
+.mobile-menu[data-open="true"] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path var(--motion-slow) var(--ease-in-out);
+}
+.mobile-menu .menu-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--motion-standard) var(--ease-out),
+    transform var(--motion-standard) var(--ease-out);
+}
+.mobile-menu[data-open="true"] .menu-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(120ms + var(--item-index, 0) * 45ms);
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ---------- Mosaic resolution (hero) ----------
+   Driven by the single CSS variable --resolve (0 = noise, 1 = clarity),
+   written by MosaicField.tsx (intro + first-viewport scroll). The default
+   is 1, so no-JS and reduced-motion always show the final, clear state.
+   Animated properties: filter, opacity, transform, stroke-dashoffset. */
+.mosaic-field {
+  --resolve: 1;
+}
+.mosaic-coarse {
+  opacity: calc((1 - var(--resolve)) * 0.88);
+  filter: blur(calc((1 - var(--resolve)) * 14px + 2px));
+}
+.mosaic-fine {
+  opacity: calc(0.12 + var(--resolve) * 0.88);
+  filter: blur(calc((1 - var(--resolve)) * 8px)) contrast(calc(0.7 + var(--resolve) * 0.35));
+  transform: scale(calc(1.06 - var(--resolve) * 0.06));
+  transform-origin: center center;
+}
+.mosaic-gridlines {
+  /* Squared: hairlines stay back until late in the resolve, then snap in */
+  opacity: calc(var(--resolve) * var(--resolve) * 0.85);
+}
+.mosaic-path {
+  opacity: calc(0.05 + var(--resolve) * 0.95);
+}
+.mosaic-path path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--resolve));
+}
+.mosaic-path circle {
+  opacity: var(--resolve);
+}
+
+/* ---------- Photo mosaic reveal ----------
+   Tiles exist visually ONLY under html.js; without JS the photo is plain.
+   Clearing is a diagonal sweep (per-tile transition-delay set inline);
+   the overlay is removed from the DOM when the sweep ends. */
+.photo-mosaic {
+  position: relative;
+}
+.photo-mosaic-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  pointer-events: none;
+}
+.js .photo-mosaic-overlay {
+  display: grid;
+}
+.photo-tile {
+  opacity: 0;
+  transition:
+    opacity var(--motion-slow) var(--ease-out),
+    transform var(--motion-slow) var(--ease-out);
+}
+.js .photo-tile {
+  opacity: 1;
+}
+.js .photo-mosaic.is-clearing .photo-tile {
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+/* ---------- Reduced motion: disable all non-essential animation ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal, .js .reveal-mask, .js .reveal-line, .js .reveal-grow,
+  .js .reveal-mask-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .hero-anim .hero-mask-line > span { transform: none !important; }
+  .hero-anim .hero-fade-late, .hero-anim .hero-fade-last { opacity: 1 !important; }
+  /* Mosaic: final clear state, no blur, path fully drawn */
+  .mosaic-field { --resolve: 1 !important; }
+  .mosaic-coarse { opacity: 0 !important; filter: none !important; }
+  .mosaic-fine { opacity: 1 !important; filter: none !important; transform: none !important; }
+  .mosaic-path path { stroke-dashoffset: 0 !important; }
+  /* Photo mosaic: overlay never shown */
+  .photo-mosaic-overlay { display: none !important; }
+  /* Opening curtain: never shown (component gate already prevents it) */
+  .opening-curtain { display: none !important; }
+  .hero-pre .hero-wordmark { opacity: 1 !important; }
+  .hero-pre .hero-rule { transform: none !important; }
+  .hero-pre .hero-mask-line > span { transform: none !important; }
+  .hero-pre .hero-fade-late, .hero-pre .hero-fade-last { opacity: 1 !important; }
+  .mobile-menu { clip-path: none; }
+  .mobile-menu .menu-item { opacity: 1; transform: none; }
+}
