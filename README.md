@@ -12,7 +12,7 @@ Next.js (App Router) 16, TypeScript, Tailwind CSS 4, React 19. Minimal dependenc
 ```bash
 npm install
 npm run dev        # http://localhost:3000  -> redirects to /ja
-npm run build
+npm run build      # static export to out/
 npm run lint
 npm run typecheck  # tsc --noEmit
 npm test           # node tests/smoke.mjs
@@ -26,10 +26,13 @@ Plus: `/sitemap.xml`, `/robots.txt`, `/feed.xml`, per-locale Open Graph image (`
 All content is structured data in `src/data/*.ts` (profile, projects, achievements, publications, journal, media, education). See `docs/CONTENT_GUIDE.md`.
 
 ## Environment
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the production origin before deploying (used for canonical / hreflang / sitemap / JSON-LD). No secrets are committed.
+Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to the production origin before deploying (used for canonical / hreflang / sitemap / JSON-LD). For sub-path hosting (GitHub Pages project sites) also set `NEXT_PUBLIC_BASE_PATH` (e.g. `/TakahitoYumita_Portfoliosite`); leave it empty for root-domain hosting. No secrets are committed.
+
+## Deployment
+Free static hosting on **GitHub Pages**: https://takzin1.github.io/TakahitoYumita_Portfoliosite/ — every push to `main` auto-deploys via `.github/workflows/deploy-pages.yml` (one-time setup: repo Settings → Pages → Source = GitHub Actions). Cloudflare Pages / Netlify are documented alternatives. See `docs/DEPLOYMENT.md`.
 
 ## Docs
-- `docs/DEPLOYMENT.md` — Vercel deployment
+- `docs/DEPLOYMENT.md` — GitHub Pages deployment (+ Cloudflare Pages / Netlify alternatives)
 - `docs/CONTENT_GUIDE.md` — how to update content
 - `docs/FACT_CHECK_CHECKLIST.md` — pre-publication fact-check checklist & unresolved items
 

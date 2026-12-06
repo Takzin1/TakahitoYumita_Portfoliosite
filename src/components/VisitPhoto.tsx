@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Locale } from "@/lib/i18n";
 import { getDict } from "@/lib/i18n";
+import { withBasePath } from "@/lib/seo";
 
 /**
  * Photo of Takahito Yumita visiting Keio University Shonan Fujisawa Campus.
@@ -12,7 +13,7 @@ export function VisitPhoto({ locale, className = "" }: { locale: Locale; classNa
   return (
     <figure className={className}>
       <Image
-        src="/images/takahito-keio-sfc-visit.jpg"
+        src={withBasePath("/images/takahito-keio-sfc-visit.jpg")}
         alt={d.statement.photoAlt}
         width={1170}
         height={1560}
