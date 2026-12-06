@@ -57,7 +57,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="max-w-3xl text-lg leading-loose text-[#f5f5f5]">{d.statement.body}</p>
             <p className="mt-6 font-serif text-xl text-[#f5f5f5]">Freedom. Dignity. Equality.</p>
             <p className="mt-4 max-w-3xl text-[#b4b4b4]">
-              {loc(l, "弓田隆仁（Takahito Yumita）。福島県会津地方出身。大学院生・個人開発者・起業家として、経営学、生成AI、地域共創、社会課題解決型事業開発に取り組んでいます。", "Takahito Yumita, from Aizu, Fukushima — graduate student, indie developer and founder working across management, generative AI, regional co-creation and social venture development.")}
+              {loc(l, "弓田隆仁（Takahito Yumita）。福島県会津地方出身。大学院生・個人開発者・起業家として、経営学、生成AI、地域共創、社会課題の解決を目指す事業開発に取り組んでいます。", "Takahito Yumita, from Aizu, Fukushima — graduate student, indie developer and founder working across management, generative AI, regional co-creation and social venture development.")}
             </p>
             <Link href={`/${l}/about`} className={`${linkCls} mt-8`}>
               {d.readMore} →
@@ -75,7 +75,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {loc(l, "権威よりも誠実さを。装飾よりも思想を。自己賛美よりも実践を。", "Integrity over authority. Thought over decoration. Practice over self-praise.")}
           </p>
           <p className="mt-6 max-w-3xl text-[#b4b4b4]">
-            {loc(l, "技術や制度は、人間の可能性を制限するためではなく、広げるために設計する。研究と事業の両輪で、その原則を社会実装へつなぎます。", "Technology and institutions should be designed to expand human possibility, not to limit it. Research and venture-building carry that principle into social implementation.")}
+            {loc(l, "技術や制度は人間の可能性を制限するためではなく、広げるために設計する。研究と事業を通じて、その考え方を社会で実践します。", "Technology and institutions should be designed to expand human possibility, not to limit it. Research and venture-building carry that principle into social implementation.")}
           </p>
           <Link href={`/${l}/philosophy`} className={`${linkCls} mt-8`}>
             {d.readMore} →
@@ -127,7 +127,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             ))}
           </ol>
           <p className="mt-4 text-sm text-[#b4b4b4]">
-            {loc(l, "循環モデル：地域課題から始まり、政策提言を経て社会実装へ還元します。", "A cycle: from regional challenges, through policy proposals, back to social implementation.")}
+            {loc(l, "地域の課題を出発点とし、政策提言を経て研究成果を社会実装に生かすまでの流れです。", "A cycle: from regional challenges, through policy proposals, back to social implementation.")}
           </p>
           <Link href={`/${l}/research`} className={`${linkCls} mt-6`}>
             {d.readMore} →

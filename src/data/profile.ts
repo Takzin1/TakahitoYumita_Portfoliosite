@@ -8,10 +8,10 @@ export const profile = {
     {period:"2024-04 — 現在 / Present", ja:"福島大学大学院 地域デザイン科学研究科 経済経営専攻 経営学コース 修士課程在籍", en:"Fukushima University, Graduate School of Regional Design Science, Economics & Management (Management course) — Master's in progress"},
   ],
   gpa:"3.53", tuitionJa:"授業料全額免除：3期連続", tuitionEn:"Full tuition exemption: three consecutive terms",
-  aspirationJa:"将来的には慶應義塾大学SFCの博士課程への進学を希望しています。（合格・在籍を示すものではありません）",
+  aspirationJa:"将来は慶應義塾大学SFCの博士課程への進学を希望しています。現時点で合格・在籍しているわけではありません。",
   aspirationEn:"He hopes to pursue a doctoral program at Keio University SFC in the future. (This is an aspiration, not an acceptance or enrolment.)",
   researchInterests:["Entrepreneurship","Innovation Management","Generative AI and Decision-Making","Management Accounting","Regulatory Technology","Regional Development","Field Experimentation","Social Implementation","Human-Centered Design","Climate Finance","Digital Public Infrastructure"],
 };
-export const researchCycleJa=["地域課題の発見","プロダクト・事業開発","社会実装","事業収益・実証データの獲得","学術研究・理論化","査読論文・国際発表","政策提言","社会実装への還元"];
+export const researchCycleJa=["地域課題の発見","プロダクト・事業開発","社会実装","事業収益と実証データの取得","学術研究・理論化","査読論文・国際発表","政策提言","研究成果の社会実装"];
 export const researchCycleEn=["Discover regional challenges","Product & venture development","Social implementation","Revenue & empirical data","Academic research & theorisation","Peer-reviewed papers & international presentation","Policy proposals","Return to social implementation"];
 export const methods=["Engaged Scholarship","Design Science Research","Action Research","Field Experiments","Evidence-Based Policy","Longitudinal Research"];

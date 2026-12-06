@@ -6,7 +6,7 @@ export default async function Page({params}:{params:Promise<{locale:string}>}){ 
 <div className="max-w-3xl space-y-8 text-lg">
  <p className="font-serif text-3xl">{ja?"正しさと人間らしさの追求":"In pursuit of what is right — and what is human"}</p>
  <p className="font-serif text-2xl">Freedom. Dignity. Equality.</p>
- <p>{ja?"人間の自由、尊厳、対等性を重視し、技術や制度、組織の維持を目的として人間の可能性を制限するのではなく、人間の可能性を広げるために技術と経済的な仕組みを設計します。":"Valuing human freedom, dignity and equality, I design technology and economic systems to expand human possibility — not to limit it in service of institutions."}</p>
- <p>{ja?"このサイトは、自分の優秀さを証明するためのものではありません。研究者として何を明らかにしたいのか。起業家として誰に価値を届けたいのか。人間としてどのような社会を未来に残したいのか。その問いへの答えを、研究・事業・実績・人柄を通じて伝えます。":"This site is not to prove excellence. It conveys — through research, ventures, record and character — what I want to clarify as a researcher, whom I want to serve as a founder, and what society I want to leave to the future as a human being."}</p>
+ <p>{ja?"人間の自由、尊厳、対等性を大切にしています。技術や制度、組織を維持するために人間の可能性を制限するのではなく、その可能性を広げるために技術と経済の仕組みを設計します。":"Valuing human freedom, dignity and equality, I design technology and economic systems to expand human possibility — not to limit it in service of institutions."}</p>
+ <p>{ja?"このサイトは、自分の優秀さを証明するためのものではありません。研究者として何を明らかにしたいのか。起業家として誰に価値を届けたいのか。人間としてどのような社会を未来に残したいのか。その問いへの答えを、研究や事業、これまでの実績、自分自身の人柄を通じて伝えます。":"This site is not to prove excellence. It conveys — through research, ventures, record and character — what I want to clarify as a researcher, whom I want to serve as a founder, and what society I want to leave to the future as a human being."}</p>
  <p className="font-serif">{ja?"権威よりも誠実さを。装飾よりも思想を。自己賛美よりも実践を。":"Integrity over authority. Thought over decoration. Practice over self-praise."}</p>
 </div></div>; }

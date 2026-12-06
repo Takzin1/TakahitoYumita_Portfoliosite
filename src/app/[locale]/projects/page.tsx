@@ -28,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <SectionTitle label="Projects" title={ja ? "プロジェクト" : "Projects"} />
       <p className="mb-4 max-w-3xl text-[#b4b4b4]">
-        {loc(l, "公式プロダクトショーケース。各プロジェクトの問い、技術的アプローチ、開発・検証状況を区別して示します。", "An official product showcase. Each project's question, technical approach, and development / validation status are shown distinctly.")}
+        {loc(l, "各プロジェクトが取り組む問い、技術的なアプローチ、開発と検証の進捗を紹介します。", "An official product showcase. Each project's question, technical approach, and development / validation status are shown distinctly.")}
       </p>
       <div>
         {projects.map((p, i) => (
@@ -58,8 +58,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
                     </dt>
                     <dd className="mt-1 text-[#f5f5f5]">
                       {p.features.some((f) => f.status === "prototype")
-                        ? loc(l, "プロトタイプ検証を含む（詳細ページで区別）", "Includes prototype validation — see detail page")
-                        : loc(l, "構想段階（詳細ページで区別）", "Concept stage — see detail page")}
+                        ? loc(l, "プロトタイプの検証を含む（詳細ページ参照）", "Includes prototype validation — see detail page")
+                        : loc(l, "構想段階（詳細ページ参照）", "Concept stage — see detail page")}
                     </dd>
                   </div>
                 </dl>

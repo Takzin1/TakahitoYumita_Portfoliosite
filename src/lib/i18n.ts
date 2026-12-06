@@ -7,12 +7,12 @@ export const dict = {
   ja: {
     nav:{about:"プロフィール",projects:"プロジェクト",research:"研究",publications:"論文・発表",achievements:"実績",education:"学歴・資格",philosophy:"哲学",journal:"ジャーナル",media:"メディア",contact:"お問い合わせ"},
     hero:{eyebrow:"弓田隆仁 — 研究者 / 起業家 / プロダクト開発者",title:"Research in the field.\nBuild for humanity.",sub:"現場から問いを生み、技術で社会を変え、知識を未来へ残す。",cta1:"プロジェクトを見る",cta2:"研究について"},
-    statement:{label:"Personal Statement",title:"正しさと人間らしさの追求",body:"人間の自由、尊厳、対等性を重視します。技術や制度、組織の維持を目的として人間の可能性を制限するのではなく、人間の可能性を広げるために、技術と経済的な仕組みを設計します。地域課題を起点にプロダクトと事業を開発し、その収益によって個人の経済的自立と持続的な研究活動を支えることを目指しています。",photoCaption:"慶應義塾大学湘南藤沢キャンパス訪問時（博士課程への進学を希望）",photoAlt:"慶應義塾大学湘南藤沢キャンパスの案内板の前に立つ弓田隆仁"},
+    statement:{label:"Personal Statement",title:"正しさと人間らしさの追求",body:"人間の自由、尊厳、対等性を大切にしています。技術や制度、組織を維持するために人間の可能性を制限するのではなく、その可能性を広げるために技術と経済の仕組みを設計します。地域の課題をもとにプロダクトや事業を開発し、その収益で個人の経済的自立と継続的な研究活動を支えることを目指しています。",photoCaption:"慶應義塾大学湘南藤沢キャンパス訪問時（博士課程への進学を希望）",photoAlt:"慶應義塾大学湘南藤沢キャンパスの案内板の前に立つ弓田隆仁"},
     sections:{projects:"Selected Projects",research:"Research Vision",achievements:"Selected Achievements",journal:"Fieldwork & Journal",philosophy:"Philosophy",contact:"Collaboration & Contact"},
-    contactLead:"共同研究、事業共創、自治体・企業との実証、講演・取材のご相談を受け付けています。",
+    contactLead:"共同研究、事業の共同開発、自治体・企業との実証、講演・取材のご相談を受け付けています。",
     footer:"研究者・起業家・プロダクト開発者。福島県会津地方出身、福島大学大学院在籍。",
-    photoPlaceholder:"本人写真 — 掲載準備中（プレースホルダー）",
-    implemented:"実装済み", concept:"構想", prototype:"研究プロトタイプ", future:"将来構想", status:"ステータス",
+    photoPlaceholder:"本人写真（掲載準備中）",
+    implemented:"実装済み", concept:"構想", prototype:"研究プロトタイプ", future:"将来構想", status:"開発状況",
     viewAll:"すべて見る", readMore:"詳しく見る",
   },
   en: {

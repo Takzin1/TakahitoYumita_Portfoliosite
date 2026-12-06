@@ -53,7 +53,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </Reveal>
 
       <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">
-        {ja ? "技術的アプローチ — 機能・構想（実装状況を区別）" : "Technical approach — features, implemented vs. concept"}
+        {ja ? "技術的アプローチと機能の開発状況" : "Technical approach — features, implemented vs. concept"}
       </h2>
       <ul className="divide-y divide-[#292929]">
         {p.features.map((f, i) => (
@@ -67,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">{ja ? "関連する研究" : "Related research"}</h2>
       <p className="max-w-3xl text-[#b4b4b4]">
         {ja
-          ? "本プロジェクトは、地域課題の発見から社会実装、学術研究・理論化へつなぐ研究サイクルの中で位置づけられます。詳細は研究ページをご覧ください。"
+          ? "このプロジェクトは、地域課題の発見から社会実装、学術研究・理論化へとつなげる研究活動の一環です。詳しくは研究ページをご覧ください。"
           : "This project sits within the research cycle — from discovering regional challenges, through social implementation, to academic theorisation. See the Research page."}
       </p>
       <Link href={`/${l}/research`} className="mt-4 inline-block font-mono text-sm uppercase tracking-[0.1em] text-[#ff354d] underline-offset-4 transition-colors duration-[180ms] hover:text-[#f5f5f5] hover:underline">
@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">{ja ? "デモ / GitHub / 公式リンク" : "Demo / GitHub / Official links"}</h2>
       <p className="max-w-3xl text-[#b4b4b4]">
         {ja
-          ? "確認済みの公式リンクはありません。未確認のURLは掲載しません。"
+          ? "現時点で掲載できる公式リンクはありません。"
           : "No verified official links are available. Unverified URLs are not listed."}
       </p>
 

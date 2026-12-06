@@ -21,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <SectionTitle label="Achievements" title={ja ? "受賞・採択・活動実績" : "Achievements"} />
       <p className="mb-12 max-w-3xl text-sm text-[#b4b4b4]">
         {ja
-          ? "受賞・採択・ファイナリスト・修了・参加・選考通過を区別して記載しています。応募のみの大会は含めていません。公式URLは実在を確認できたものだけを掲載します（現在、確認済みのURLはありません）。"
+          ? "受賞、採択、ファイナリスト選出、修了、参加、選考通過の実績を区分して掲載しています。応募のみの大会は含めていません。"
           : "Awards, selections, finalist placements, completions, participation and screening results are listed distinctly. Contests only applied to are excluded. Official URLs are shown only where verified (none are verified at this time)."}
       </p>
       <Timeline locale={l} />
