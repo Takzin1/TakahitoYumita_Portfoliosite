@@ -75,11 +75,22 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       </Link>
 
       <h2 className="mb-4 mt-14 font-serif text-2xl text-[#f5f5f5]">{ja ? "デモ / GitHub / 公式リンク" : "Demo / GitHub / Official links"}</h2>
-      <p className="max-w-3xl text-[#b4b4b4]">
-        {ja
-          ? "現時点で掲載できる公式リンクはありません。"
-          : "No verified official links are available. Unverified URLs are not listed."}
-      </p>
+      {p.slug === "mimamori" ? (
+        <a
+          href="https://youtu.be/bm2P2AKOLLU"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 border border-[#c8102e] px-5 py-3 font-mono text-sm text-[#ff354d] transition-colors hover:bg-[#c8102e] hover:text-[#f5f5f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff354d]"
+        >
+          YouTube <span aria-hidden="true">↗</span>
+        </a>
+      ) : (
+        <p className="max-w-3xl text-[#b4b4b4]">
+          {ja
+            ? "現時点で掲載できる公式リンクはありません。"
+            : "No verified official links are available. Unverified URLs are not listed."}
+        </p>
+      )}
 
       {p.achievementsJa.length > 0 && (
         <>
