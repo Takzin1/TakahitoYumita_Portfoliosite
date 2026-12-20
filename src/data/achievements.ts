@@ -25,4 +25,5 @@ export const achievements: Achievement[] = [
  {year:2026,titleJa:"きたぎん Business Pitch 2026 ファイナリスト",titleEn:"Kitagin Business Pitch 2026 — Finalist",category:"finalist"},
  {year:2026,titleJa:"信州ベンチャーコンテスト2026 ポスターセッション賞",titleEn:"Shinshu Venture Contest 2026 — Poster Session Award",category:"award"},
  {year:2026,titleJa:"KAiGO Design Award 地域予選進出",titleEn:"KAiGO Design Award — Advanced to regional qualifier",category:"screening"},
+ {year:2026,titleJa:"一般財団法人学生サポートセンター 令和8年度（第24回）学生ビジネスプランコンテスト アイデア賞",titleEn:"Student Support Center — 24th Student Business Plan Contest, Idea Award",category:"award",project:"Mimamori",url:"https://www.gakusei-sc.or.jp/pdf/r8_result.pdf"},
 ];

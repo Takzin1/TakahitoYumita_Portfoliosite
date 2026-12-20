@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <p className="mb-12 max-w-3xl text-sm text-[#b4b4b4]">
         {ja
           ? "受賞、採択、ファイナリスト選出、修了、参加、選考通過の実績を区分して掲載しています。応募のみの大会は含めていません。"
-          : "Awards, selections, finalist placements, completions, participation and screening results are listed distinctly. Contests only applied to are excluded. Official URLs are shown only where verified (none are verified at this time)."}
+          : "Awards, selections, finalist placements, completions, participation and screening results are listed distinctly. Contests only applied to are excluded. Official URLs are shown only where verified."}
       </p>
       <Timeline locale={l} />
     </div>

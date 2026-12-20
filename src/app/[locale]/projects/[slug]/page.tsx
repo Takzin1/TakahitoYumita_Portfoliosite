@@ -7,6 +7,7 @@ import { SectionTitle, StatusBadge } from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import { projects, getProject } from "@/data/projects";
 import ProjectMotif from "@/components/ProjectMotif";
+import { achievements } from "@/data/achievements";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -100,6 +101,14 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
               <li key={a} className="flex gap-3 text-[#f5f5f5]">
                 <span aria-hidden="true" className="mt-[13px] block h-[6px] w-[6px] shrink-0 bg-[#c8102e]" />
                 {a}
+              </li>
+            ))}
+            {p.slug === "mimamori" && achievements.filter((a) => a.project === "Mimamori" && a.url).map((a) => (
+              <li key={a.titleJa} className="flex gap-3 text-[#f5f5f5]">
+                <span aria-hidden="true" className="mt-[13px] block h-[6px] w-[6px] shrink-0 bg-[#c8102e]" />
+                <a href={a.url} target="_blank" rel="noopener noreferrer" className="underline decoration-[#c8102e] underline-offset-4 hover:text-[#ff354d]">
+                  {ja ? a.titleJa : a.titleEn} <span aria-hidden="true">↗</span>
+                </a>
               </li>
             ))}
           </ul>
